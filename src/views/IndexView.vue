@@ -64,8 +64,9 @@
       </div>
       <!-- yanchu -->
 
-
-      <div class="welfare bikan" v-if="mustSeeList.length > 1">
+ <!-- v-if="mustSeeList.length > 1" -->
+      <div class="welfare bikan"  v-if="mustSeeList.length > 1 && (kaquan_list1.length > 0 || kaquan_list2.length > 0)">
+       
         <div class="hotsize">
           <div class="hotsizeTitle">必看演出</div>
           <div class="gomemberindex" @click="toOther('/performanceCalendar')">

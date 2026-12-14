@@ -99,7 +99,7 @@
         </div>
       </div>
       <!--  -->
-      <div class="hotmember">热门会员推荐 <span></span> </div>
+      <div class="hotmember" v-if="qitalist.length > 0">热门会员推荐 <span></span> </div>
 
 
       <!--  -->
@@ -116,7 +116,7 @@ import NavigationTab from "@/components/NavigationTab.vue";
 import { changeAvatar, getUserInfo } from "@/api/locality/login";
 import { getOrderList } from "@/api/locality/order";
 import List from "@/components/List.vue";
-import { getKaquanlist } from "@/api/member";
+import { getKaquanlist, DyorderKqlist } from "@/api/member";
 // 获取客服
 import { getLogo } from "@/api/locality/login"
 export default {
@@ -194,17 +194,31 @@ export default {
     }
   },
   methods: {
+    // getAllKaquanlist() {
+    //   getKaquanlist({
+    //     pageno: this.pageno + "",
+    //     pagesize: this.pagesize + ""
+    //   }).then(res => {
+    //     if (res.code == 200) {
+    //       this.qitalist = res.data
+    //     }
+    //     // console.log(this.Kaquanlist1);
+    //   })
+    // },
     getAllKaquanlist() {
-      getKaquanlist({
+      DyorderKqlist({
+        token: this.token,
         pageno: this.pageno + "",
         pagesize: this.pagesize + ""
       }).then(res => {
         if (res.code == 200) {
-          this.qitalist = res.data
+          this.qitalist = res.data || []
         }
         // console.log(this.Kaquanlist1);
       })
     },
+
+
     //   订单列表
     getOrder(type) {
       getOrderList({

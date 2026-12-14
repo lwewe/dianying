@@ -15,6 +15,13 @@ export function getKaquanlist(data) {
         ...data
     });
 }
+export function DyorderKqlist(data) {
+    return setaxios.post("/Dyorder/kqlist", {
+        channel_no: store.state.channel_no,
+        ...data
+    });
+}
+
 // 音乐会员列表
 export function getMusicMember(data){
     return setaxios.post("/Kaquan/music",{
