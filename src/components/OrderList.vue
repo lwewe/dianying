@@ -104,6 +104,51 @@
           <!--          <div class="cancel toPay">去支付</div>-->
         </div>
       </div>
+
+
+      <!--  -->
+            <!--    演出订单 ord_bs==7-->
+      <div class="listItem" v-if="item.ord_bs==7" @click="toPerformOrder(item.id)">
+        <div class="orderNo">
+          <div class="orderNum">订单号: <span>{{ item.order_id }}</span></div>
+          <div>
+            <div class="time" v-if="item.orderstatus=='N'">待付款</div>
+            <div class="otherType" v-if="item.orderstatus=='C'">已取消</div>
+            <div class="otherType" v-if="item.orderstatus=='E'">订单已过期</div>
+            <div class="otherType" v-if="item.orderstatus=='S'">已出票</div>
+            <div class="otherType" v-if="item.orderstatus=='P'">已付款</div>
+            <div class="otherType" v-if="item.orderstatus=='T'">通知处理中</div>
+            <div class="otherType" v-if="item.orderstatus=='F'">出票失败，等待退款</div>
+            <div class="otherType" v-if="item.orderstatus=='R'">退款完成</div>
+          </div>
+        </div>
+        <!--      演出-->
+        <div class="filmBox">
+          <div class="film">
+            <div class="filmImg">
+              <img class="img" :src="item.img" alt="">
+            </div>
+            <div class="rightBox">
+              <div class="filmName">{{ item.title }}</div>
+              <div class="startTime" style="margin-top: 5px">{{ item.dateDesc }}</div>
+              <div class="startTime textBox">{{ item.venuesname }}</div>
+              <!-- <div class="startTime textBox" v-if="item.priceDesc">{{ item.priceDesc }}</div> -->
+            </div>
+          </div>
+          <div class="btnBox" @click.stop="gopay(item.id, 1)">
+            <van-button class="btnno" type="danger" v-if="item.orderstatus=='N'">去支付</van-button>
+          </div>
+        </div>
+        <!--      价格-->
+        <div class="priceBox">
+          <div>共{{ item.quantity }}张</div>
+          <div>
+            总计: <span class="priceNum">{{ item.total }}</span><span class="first">元</span>
+          </div>
+        </div>
+      </div>
+
+      <!--  -->
     </div>
   </div>
 </template>
@@ -119,6 +164,17 @@ export default {
     }
   },
   methods: {
+    //     tocardOrder(id){
+    //   this.$router.push({path:"/cardorderinfo",query:{id}})
+    // },
+    // 新增：演出订单详情跳转（路由路径按你项目实际改）
+    toPerformOrder(id){
+      // this.$router.push({path:"/performorderpage",query:{id}})
+      //  toPerOrder(id) {
+      window.location.href = this.$store.state.perkUrl + "/orderpage?id=" + id
+    // },
+
+    },
     gopay(id,new1){
       this.$router.push({path:"/paymentpage",query:{order:id,change:0,new:new1}})
     },
